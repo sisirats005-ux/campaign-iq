@@ -84,6 +84,7 @@ export type ApprovalDecision = 'approved' | 'rejected' | 'changes_requested'
 
 export interface Approval {
   id: string
+  campaignId?: string
   campaignName: string
   goal: CampaignGoal
   channel: CampaignChannel

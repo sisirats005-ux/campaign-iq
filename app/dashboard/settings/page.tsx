@@ -106,7 +106,7 @@ export default function SettingsPage() {
                 <Avatar className="size-16">
                   <AvatarFallback className="text-lg">AC</AvatarFallback>
                 </Avatar>
-                <Button variant="outline">Change avatar</Button>
+                <Button variant="outline" disabled title="Avatar upload isn't built yet">Change avatar</Button>
               </div>
               <FieldGroup>
                 <Field>
