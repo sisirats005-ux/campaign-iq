@@ -16,12 +16,10 @@ export default function LandingPage() {
             </span>
             <span>CampaignIQ</span>
           </Link>
-          <Link href="/dashboard">
-            <Button variant="ghost" size="sm">
+          <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/dashboard" />}>
               Dashboard
               <ArrowRightIcon className="size-3.5 ml-1" />
             </Button>
-          </Link>
         </div>
       </header>
 
@@ -35,13 +33,11 @@ export default function LandingPage() {
             Automate campaigns, segment audiences, and measure ROI in real time. CampaignIQ's AI copilot learns from your data and suggests winning strategies.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Link href="/dashboard">
-              <Button size="lg" className="w-full sm:w-auto">
+            <Button size="lg" className="w-full sm:w-auto" nativeButton={false} render={<Link href="/dashboard" />}>
                 Enter Dashboard
                 <ArrowRightIcon className="size-4 ml-2" />
               </Button>
-            </Link>
-            <Button variant="outline" size="lg" className="w-full sm:w-auto">
+            <Button variant="outline" size="lg" className="w-full sm:w-auto" nativeButton={false} render={<a href="#features" />}>
               Learn More
             </Button>
           </div>
@@ -55,7 +51,7 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section className="border-t border-border px-4 py-20 md:py-32 bg-muted/30">
+      <section id="features" className="border-t border-border px-4 py-20 md:py-32 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-16 text-center text-balance">
             Built for marketing teams that scale
@@ -137,12 +133,10 @@ export default function LandingPage() {
           <p className="text-lg text-muted-foreground mb-8 text-balance">
             Enter CampaignIQ today. No credit card. Your first campaign is on us.
           </p>
-          <Link href="/dashboard">
-            <Button size="lg" className="w-full sm:w-auto">
+          <Button size="lg" className="w-full sm:w-auto" nativeButton={false} render={<Link href="/dashboard" />}>
               Get Started
               <ArrowRightIcon className="size-4 ml-2" />
             </Button>
-          </Link>
         </div>
       </section>
 

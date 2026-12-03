@@ -366,6 +366,7 @@ export const aiInsights: AiInsight[] = [
 export const approvals: Approval[] = [
   {
     id: 'apr_1',
+    campaignId: 'cmp_1005',
     campaignName: 'At-Risk Retention Offer',
     goal: 'retention',
     channel: 'email',
@@ -385,6 +386,7 @@ export const approvals: Approval[] = [
   },
   {
     id: 'apr_2',
+    campaignId: 'cmp_1004',
     campaignName: 'Upsell: Team Plan Expansion',
     goal: 'upsell',
     channel: 'in_app',

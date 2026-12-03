@@ -50,8 +50,10 @@ export default function ApprovalsPage() {
     }
   }
 
-  const pending = data?.filter((a) => !decisions[a.id]) ?? []
-  const resolved = data?.filter((a) => decisions[a.id]) ?? []
+  // Decisions are stored on the record, so they survive leaving the page.
+  const isPending = (a: Approval) => a.status === 'pending' && !decisions[a.id]
+  const pending = data?.filter(isPending) ?? []
+  const resolved = data?.filter((a) => !isPending(a)) ?? []
 
   return (
     <div className="flex flex-col gap-6">
@@ -104,14 +106,14 @@ export default function ApprovalsPage() {
                 <span className="font-medium">{a.campaignName}</span>
                 <Badge
                   variant={
-                    decisions[a.id] === 'approved'
+                    (decisions[a.id] ?? (a.status as ApprovalDecision)) === 'approved'
                       ? 'success'
-                      : decisions[a.id] === 'rejected'
+                      : (decisions[a.id] ?? (a.status as ApprovalDecision)) === 'rejected'
                         ? 'destructive'
                         : 'warning'
                   }
                 >
-                  {decisionCopy[decisions[a.id]]}
+                  {decisionCopy[decisions[a.id] ?? (a.status as ApprovalDecision)]}
                 </Badge>
               </div>
             ))}

@@ -28,6 +28,12 @@ const categoryMeta = {
   trend: { icon: TrendingUpIcon, tint: 'text-chart-2', badge: 'secondary' as const },
 }
 
+const insightLinks = {
+  opportunity: '/dashboard/segments',
+  risk: '/dashboard/campaigns/new',
+  trend: '/dashboard/automation',
+} as const
+
 function InsightRow({ insight }: { insight: AiInsight }) {
   const meta = categoryMeta[insight.category]
   const Icon = meta.icon
@@ -47,7 +53,13 @@ function InsightRow({ insight }: { insight: AiInsight }) {
           <p className="text-sm text-muted-foreground text-pretty">{insight.body}</p>
         </div>
       </div>
-      <Button variant="ghost" size="sm" className="self-start text-primary">
+      <Button
+        variant="ghost"
+        size="sm"
+        className="self-start text-primary"
+        nativeButton={false}
+        render={<Link href={insightLinks[insight.category]} />}
+      >
         {insight.action}
         <ArrowRightIcon data-icon="inline-end" />
       </Button>

@@ -40,9 +40,8 @@ export function Topbar() {
           <PlusIcon data-icon="inline-start" />
           New campaign
         </Button>
-        <Button variant="ghost" size="icon" aria-label="Notifications" className="relative">
+        <Button variant="ghost" size="icon" aria-label="Notifications" disabled title="Notifications aren't built yet">
           <BellIcon />
-          <span className="absolute right-2 top-2 size-1.5 rounded-full bg-primary" />
         </Button>
         <ThemeToggle />
         <DropdownMenu>
