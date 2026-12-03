@@ -3,7 +3,7 @@ import type { Approval, ApprovalDecision } from '@/lib/types'
 import { delay } from './client'
 
 export function getApprovals(): Promise<Approval[]> {
-  return delay(approvalsData)
+  return delay(approvalsData.map((a) => ({ ...a })))
 }
 
 /** Mock-data version of `POST /approvals/:id/decision`. Records the decision
