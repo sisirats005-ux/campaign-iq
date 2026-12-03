@@ -1,5 +1,7 @@
 # CampaignIQ
 
+**Live demo:** https://campaign-iq-zeta.vercel.app (uses sample data; AI replies are pre-written)
+
 ## AI-Powered Customer Engagement and Campaign Automation Platform
 
 CampaignIQ is a modern SaaS platform designed to help businesses understand customer behavior, create personalized marketing campaigns, automate customer engagement, and analyze campaign performance.
