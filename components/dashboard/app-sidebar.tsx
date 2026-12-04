@@ -28,6 +28,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar'
+import { useApprovals } from '@/lib/hooks'
 
 const mainNav = [
   { title: 'Overview', href: '/dashboard', icon: LayoutDashboardIcon },
@@ -39,12 +40,16 @@ const mainNav = [
 
 const aiNav = [
   { title: 'AI Copilot', href: '/dashboard/ai-copilot', icon: BotIcon, badge: 'New' },
-  { title: 'Approvals', href: '/dashboard/approvals', icon: CheckCheckIcon, badge: '3' },
+  { title: 'Approvals', href: '/dashboard/approvals', icon: CheckCheckIcon },
   { title: 'Automations', href: '/dashboard/automation', icon: ZapIcon },
 ]
 
 export function AppSidebar() {
   const pathname = usePathname()
+  const { data: approvals } = useApprovals()
+  const pendingApprovals = approvals?.filter((a) => a.status === 'pending').length ?? 0
+  const badgeFor = (href: string, badge?: string) =>
+    href === '/dashboard/approvals' ? (pendingApprovals > 0 ? String(pendingApprovals) : undefined) : badge
 
   const isActive = (href: string) =>
     href === '/dashboard' ? pathname === href : pathname.startsWith(href)
@@ -100,7 +105,9 @@ export function AppSidebar() {
                       </Link>
                     }
                   />
-                  {item.badge ? <SidebarMenuBadge>{item.badge}</SidebarMenuBadge> : null}
+                  {badgeFor(item.href, item.badge) ? (
+                    <SidebarMenuBadge>{badgeFor(item.href, item.badge)}</SidebarMenuBadge>
+                  ) : null}
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>

@@ -55,12 +55,14 @@ export function Topbar() {
             }
           />
           <DropdownMenuContent align="end" className="w-52">
-            <DropdownMenuLabel>
-              <div className="flex flex-col">
-                <span className="font-medium">Ava Chen</span>
-                <span className="text-xs font-normal text-muted-foreground">ava@northwind.co</span>
-              </div>
-            </DropdownMenuLabel>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>
+                <div className="flex flex-col">
+                  <span className="font-medium">Ava Chen</span>
+                  <span className="text-xs font-normal text-muted-foreground">ava@northwind.co</span>
+                </div>
+              </DropdownMenuLabel>
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem render={<Link href="/dashboard/settings" />}>

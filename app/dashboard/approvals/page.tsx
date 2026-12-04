@@ -33,7 +33,7 @@ const decisionCopy: Record<ApprovalDecision, string> = {
 }
 
 export default function ApprovalsPage() {
-  const { data, isLoading } = useApprovals()
+  const { data, isLoading, mutate } = useApprovals()
   const [decisions, setDecisions] = useState<Record<string, ApprovalDecision>>({})
   const [pendingId, setPendingId] = useState<string | null>(null)
 
@@ -42,6 +42,7 @@ export default function ApprovalsPage() {
     try {
       await decideApproval(approval.id, decision)
       setDecisions((d) => ({ ...d, [approval.id]: decision }))
+      void mutate()
       toast.success(decisionCopy[decision], { description: `“${approval.campaignName}”` })
     } catch {
       toast.error('Could not record that decision', { description: 'Please try again.' })
